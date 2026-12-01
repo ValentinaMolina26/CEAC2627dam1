@@ -1,0 +1,3 @@
+CREATE DATABASE inmuebles20261130;
+USE inmuebles20261130;
+
