@@ -1,0 +1,54 @@
+<!doctype html>
+<html>
+<head>
+    <title>Consulta de ordenadores</title>
+</head>
+<body>
+    <h1>Consultar ordenadores con IA</h1>
+    <form action="/consulta" method="POST">
+
+        <label>¿Qué ordenadores quieres buscar?</label>
+        <input type="text" name="peticion">
+
+        <input type="submit" value="Consultar">
+    </form>
+    {% if mensaje %}
+        <p>{{ mensaje }}</p>
+    {% endif %}
+
+    {% if ordenadores %}
+        <h2>Resultados de la consulta</h2>
+
+        {% for ordenador in ordenadores %}
+
+            <h3>{{ ordenador.nombre }}</h3>
+            <p>{{ ordenador.tipo }}</p>
+            <p>{{ ordenador.referencia }}</p>
+            <p>{{ ordenador.marca }}</p>
+            <p>{{ ordenador.modelo }}</p>
+            <p>{{ ordenador.categoria }}</p>
+            <p>{{ ordenador.descripcion }}</p>
+            <p>{{ ordenador.anio_fabricacion }}</p>
+            <p>{{ ordenador.fecha_alta }}</p>
+            <p>{{ ordenador.procesador }}</p>
+            <p>{{ ordenador.numero_nucleos }}</p>
+            <p>{{ ordenador.frecuencia_procesador }}</p>
+            <p>{{ ordenador.memoria_ram }}</p>
+            <p>{{ ordenador.almacenamiento }}</p>
+            <p>{{ ordenador.tipo_almacenamiento }}</p>
+            <p>{{ ordenador.tarjeta_grafica }}</p>
+            <p>{{ ordenador.memoria_grafica }}</p>
+            <p>{{ ordenador.sistema_operativo }}</p>
+            <p>{{ ordenador.stock }}</p>
+            <p>{{ ordenador.wifi }}</p>
+            <p>{{ ordenador.disponible }}</p>
+            <p>{{ ordenador.reacondicionado }}</p>
+            <p>{{ ordenador.imagen }}</p>
+            <p>{{ ordenador.url_fabricante }}</p>
+            <p>{{ ordenador.precio_compra }}</p>
+            <p>{{ ordenador.precio_venta }}</p>
+            <p>{{ ordenador.garantia }}</p>
+        {% endfor %}
+    {% endif %}
+</body>
+</html>

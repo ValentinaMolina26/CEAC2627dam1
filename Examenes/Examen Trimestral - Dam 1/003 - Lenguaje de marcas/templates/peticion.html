@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consultar inmuebles</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header>
+        <h1>Consulta de ordenadores con IA</h1>
+        <nav>
+            <a href="/">Inicio</a>
+            <a href="/formulario">Nuevo ordenador</a>
+            <a href="/consulta">Consultar con IA</a>
+        </nav>
+    </header>
+    <main>
+        <section>
+
+            <h2>¿Qué ordenador estás buscando?</h2>
+
+            <form action="/consulta" method="POST">
+
+                <label>Escribe tu petición:</label>
+                <input type="text" name="peticion">
+
+                <input type="submit" value="Consultar">
+
+            </form>
+
+            {% if mensaje %}
+                <p>{{ mensaje }}</p>
+            {% endif %}
+
+        </section>
+
+        <section>
+
+            {% if ordenadores %}
+
+                <h2>Resultados de la consulta</h2>
+
+                {% for ordenador in ordenadores %}
+
+                    <article class="tarjeta">
+
+                        <h3>{{ ordenador.nombre }}</h3>
+
+                    <p><strong>Tipo de ordenador:</strong> {{ ordenador.tipo }}</p>
+                    <p><strong>Referencia de producto:</strong> {{ ordenador.referencia }}</p>
+                    <p><strong>Marca:</strong> {{ ordenador.marca }}</p>
+                    <p><strong>Modelo:</strong> {{ ordenador.modelo }}</p>
+                    <p><strong>Categoría:</strong> {{ ordenador.categoria }}</p>
+                    <p><strong>Descripción:</strong> {{ ordenador.descripcion }}</p>
+                    <p><strong>Año de fabricación:</strong> {{ ordenador.anio_fabricacion }}</p>
+                    <p><strong>Fecha de incorporación:</strong> {{ ordenador.fecha_alta }}</p>
+                    <p><strong>Procesador:</strong> {{ ordenador.procesador }}</p>
+                    <p><strong>Número de núcleos:</strong> {{ ordenador.numero_nucleos }}</p>
+                    <p><strong>Frecuencia del procesador:</strong> {{ ordenador.frecuencia_procesador }}</p>
+                    <p><strong>Memoria RAM:</strong> {{ ordenador.memoria_ram }}</p>
+                    <p><strong>Capacidad de almacenamiento:</strong> {{ ordenador.almacenamiento }}</p>
+                    <p><strong>Tipo de Almacenamiento:</strong> {{ ordenador.tipo_almacenamiento }}</p>
+                    <p><strong>Tarjeta Gráfica:</strong> {{ ordenador.tarjeta_grafica }}</p>
+                    <p><strong>Memoria Gráfica:</strong> {{ ordenador.memoria_grafica }}</p>
+                    <p><strong>Sistema Operativo:</strong> {{ ordenador.sistema_operativo }}</p>
+                    <p><strong>Unidades en stock:</strong> {{ ordenador.stock }}</p>
+                    <p><strong>Dispone de Wi-fi:</strong> {{ ordenador.wifi }}</p>
+                    <p><strong>Disponible para la venta:</strong> {{ ordenador.disponible }}</p>
+                    <p><strong>Reacondicionado:</strong> {{ ordenador.reacondicionado }}</p>
+                    <p><strong>Imagen del ordenador:</strong> {{ ordenador.imagen }}</p>
+                    <p><strong>URL del fabricante:</strong> {{ ordenador.url_fabricante }}</p>
+                    <p><strong>Precio de compr:</strong> {{ ordenador.precio_compra }}</p>
+                    <p><strong>Precio de venta:</strong> {{ ordenador.precio_venta }}</p>
+                    <p><strong>Garantía:</strong> {{ ordenador.garantia }}</p>
+                    </article>
+
+                {% endfor %}
+
+            {% endif %}
+
+        </section>
+
+    </main>
+    <footer>
+        <p>Tienda Informática - 2026</p>
+    </footer>
+</body>
+</html>
+

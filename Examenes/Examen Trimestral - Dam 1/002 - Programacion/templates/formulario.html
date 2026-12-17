@@ -1,0 +1,261 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Añadir ordenador | NEXUS TECH</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <a href="/" class="logo">NEXUS<span>TECH</span></a>
+
+        <nav>
+            <a href="/">Inicio</a>
+            <a href="/formulario" class="activo">Añadir ordenador</a>
+            <a href="/consulta">Asistente IA</a>
+        </nav>
+    </header>
+
+    <main class="form-page">
+
+        <section class="page-heading">
+            <span class="etiqueta">GESTIÓN DE PRODUCTOS</span>
+            <h1>Añadir un nuevo ordenador</h1>
+            <p>Introduce las características del equipo para incorporarlo al catálogo.</p>
+        </section>
+
+        <form action="/formulario" method="POST" class="formulario">
+
+            <!-- INFORMACION GENERAL -->
+            <section class="form-section">
+
+                <div class="section-title">
+                    <span>01</span>
+                    <div>
+                        <h2>Información general</h2>
+                        <p>Datos principales del ordenador.</p>
+                    </div>
+                </div>
+
+                <div class="form-grid">
+
+                    <div class="campo">
+                        <label>Nombre comercial *</label>
+                        <input type="text" name="nombre" placeholder="Ej. ASUS ROG Strix G16" required>
+                    </div>
+
+                    <div class="campo">
+                        <label>Tipo de ordenador *</label>
+                        <input type="text" name="tipo" placeholder="Portátil, sobremesa..." required>
+                    </div>
+
+                    <div class="campo">
+                        <label>Referencia</label>
+                        <input type="text" name="referencia" placeholder="REF-001">
+                    </div>
+
+                    <div class="campo">
+                        <label>Marca</label>
+                        <input type="text" name="marca" placeholder="ASUS, HP, Lenovo...">
+                    </div>
+
+                    <div class="campo">
+                        <label>Modelo</label>
+                        <input type="text" name="modelo" placeholder="ROG Strix G16">
+                    </div>
+
+                    <div class="campo">
+                        <label>Categoría</label>
+                        <input type="text" name="categoria" placeholder="Gaming, oficina, diseño...">
+                    </div>
+
+                    <div class="campo campo-completo">
+                        <label>Descripción</label>
+                        <textarea name="descripcion" rows="3" placeholder="Describe las características principales..."></textarea>
+                    </div>
+
+                    <div class="campo">
+                        <label>Año de fabricación</label>
+                        <input type="number" name="anio_fabricacion" placeholder="2026">
+                    </div>
+
+                    <div class="campo">
+                        <label>Fecha de alta</label>
+                        <input type="date" name="fecha_alta">
+                    </div>
+
+                </div>
+            </section>
+
+
+            <!-- CARACTERISTICAS TECNICAS -->
+            <section class="form-section">
+
+                <div class="section-title">
+                    <span>02</span>
+                    <div>
+                        <h2>Características técnicas</h2>
+                        <p>Componentes y especificaciones del equipo.</p>
+                    </div>
+                </div>
+
+                <div class="form-grid">
+
+                    <div class="campo">
+                        <label>Procesador</label>
+                        <input type="text" name="procesador" placeholder="Intel Core i7">
+                    </div>
+
+                    <div class="campo">
+                        <label>Número de núcleos</label>
+                        <input type="number" name="numero_nucleos" placeholder="8">
+                    </div>
+
+                    <div class="campo">
+                        <label>Frecuencia del procesador</label>
+                        <input type="text" name="frecuencia_procesador" placeholder="4.5 GHz">
+                    </div>
+
+                    <div class="campo">
+                        <label>Memoria RAM (GB)</label>
+                        <input type="number" name="memoria_ram" placeholder="16">
+                    </div>
+
+                    <div class="campo">
+                        <label>Almacenamiento</label>
+                        <input type="text" name="almacenamiento" placeholder="1 TB">
+                    </div>
+
+                    <div class="campo">
+                        <label>Tipo de almacenamiento</label>
+                        <input type="text" name="tipo_almacenamiento" placeholder="SSD, HDD, NVMe...">
+                    </div>
+
+                    <div class="campo">
+                        <label>Tarjeta gráfica</label>
+                        <input type="text" name="tarjeta_grafica" placeholder="NVIDIA RTX 4060">
+                    </div>
+
+                    <div class="campo">
+                        <label>Memoria gráfica (GB)</label>
+                        <input type="number" name="memoria_grafica" placeholder="8">
+                    </div>
+
+                    <div class="campo campo-completo">
+                        <label>Sistema operativo</label>
+                        <input type="text" name="sistema_operativo" placeholder="Windows 11 Home">
+                    </div>
+
+                </div>
+            </section>
+
+
+            <!-- INVENTARIO -->
+            <section class="form-section">
+
+                <div class="section-title">
+                    <span>03</span>
+                    <div>
+                        <h2>Inventario y disponibilidad</h2>
+                        <p>Control del estado y las unidades disponibles.</p>
+                    </div>
+                </div>
+
+                <div class="form-grid">
+
+                    <div class="campo">
+                        <label>Stock</label>
+                        <input type="number" name="stock" placeholder="10">
+                    </div>
+
+                    <div class="campo">
+                        <label>Conexión WiFi</label>
+                        <select name="wifi">
+                            <option value="1">Sí</option>
+                            <option value="0">No</option>
+                        </select>
+                    </div>
+
+                    <div class="campo">
+                        <label>Disponible</label>
+                        <select name="disponible">
+                            <option value="1">Sí</option>
+                            <option value="0">No</option>
+                        </select>
+                    </div>
+
+                    <div class="campo">
+                        <label>Reacondicionado</label>
+                        <select name="reacondicionado">
+                            <option value="0">No</option>
+                            <option value="1">Sí</option>
+                        </select>
+                    </div>
+
+                    <div class="campo">
+                        <label>Garantía (años)</label>
+                        <input type="number" name="garantia" placeholder="2">
+                    </div>
+
+                </div>
+            </section>
+
+
+            <!-- PRECIOS Y ENLACES -->
+            <section class="form-section">
+
+                <div class="section-title">
+                    <span>04</span>
+                    <div>
+                        <h2>Precios e imágenes</h2>
+                        <p>Información comercial y enlaces externos.</p>
+                    </div>
+                </div>
+
+                <div class="form-grid">
+
+                    <div class="campo">
+                        <label>Precio de compra (€)</label>
+                        <input type="number" step="0.01" name="precio_compra" placeholder="650.00">
+                    </div>
+
+                    <div class="campo">
+                        <label>Precio de venta (€)</label>
+                        <input type="number" step="0.01" name="precio_venta" placeholder="899.99">
+                    </div>
+
+                    <div class="campo">
+                        <label>URL de la imagen</label>
+                        <input type="url" name="imagen" placeholder="https://...">
+                    </div>
+
+                    <div class="campo">
+                        <label>URL del fabricante</label>
+                        <input type="url" name="url_fabricante" placeholder="https://...">
+                    </div>
+
+                </div>
+            </section>
+
+
+            <div class="form-actions">
+                <a href="/" class="boton boton-secundario">Cancelar</a>
+                <button type="submit" class="boton boton-principal">Guardar ordenador</button>
+            </div>
+
+        </form>
+
+    </main>
+
+    <footer>
+        <p>© 2026 NEXUS TECH · Tecnología para todos.</p>
+    </footer>
+
+</body>
+</html>
+

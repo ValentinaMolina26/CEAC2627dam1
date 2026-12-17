@@ -1,0 +1,93 @@
+<!doctype html>
+<html>
+<head>
+    <title>Nuevo ordenador</title>
+</head>
+<body>
+    <h1>Introducir nuevo ordenador</h1>
+    <form action="/formulario" method="POST">
+        <label>Nombre comercial:</label>
+        <input type="text" name="nombre"><br><br>
+
+        <label>Tipo de ordenador:</label>
+        <input type="text" name="tipo"><br><br>
+
+        <label>Referencia de producto:</label>
+        <input type="text" name="referencia"><br><br>
+
+        <label>Marca:</label>
+        <input type="text" name="marca"><br><br>
+
+        <label>Modelo:</label>
+        <input type="text" name="modelo"><br><br>
+        
+        <label>Categoría:</label>
+        <input type="text" name="categoria"><br><br>
+        
+        <label>Descripción:</label>
+        <input type="text" name="descripcion"><br><br>
+
+        <label>Año de fabricación:</label>
+        <input type="number" name="anio_fabricacion"><br><br>
+
+        <label>Fecha de incorporación:</label>
+        <input type="date" name="fecha_alta"><br><br>
+
+        <label>Procesador:</label>
+        <input type="text" name="procesador"><br><br>
+
+        <label>Número de núcleos:</label>
+        <input type="number" name="numero_nucleos"><br><br>
+
+        <label>Frecuencia del procesador:</label>
+        <input type="number" name="frecuencia_procesador"><br><br>
+
+		  <label>Memoria RAM:</label>
+        <input type="number" name="memoria_ram"><br><br>
+
+        <label>Capacidad de almacenamiento:</label>
+        <input type="number" name="almacenamiento"><br><br>
+
+        <label>Tipo de Almacenamiento:</label>
+        <input type="text" name="tipo_almacenamiento"><br><br>
+
+        <label>Tarjeta Gráfica:</label>
+        <input type="text" name="tarjeta_grafica"><br><br>
+
+        <label>Memoria Gráfica:</label>
+        <input type="number" name="memoria_grafica"><br><br>
+
+        <label>Sistema Operativo:</label>
+        <input type="text" name="sistema_operativo"><br><br>
+             
+        <label>Unidades en stock:</label>
+        <input type="number" name="stock"><br><br>
+
+        <label>Dispone de Wi-fi (1 sí / 0 no):</label>
+        <input type="number" name="wifi"><br><br>
+        
+        <label>Disponible para la venta (1 sí / 0 no):</label>
+        <input type="number" name="disponible"><br><br>
+        
+        <label>Reacondicionado (1 sí / 0 no):</label>
+        <input type="number" name="reacondicionado"><br><br>
+
+        <label>Imagen del ordenador:</label>
+        <input type="text" name="imagen"><br><br>
+
+        <label>URL del fabricante:</label>
+        <input type="text" name="url_fabricante"><br><br>
+
+        <label>Precio de compra:</label>
+        <input type="number" step="0.01" name="precio_compra"><br><br>
+
+        <label>Precio de venta:</label>
+        <input type="number" step="0.01" name="precio_venta"><br><br>
+
+        <label>Garantía (1 sí / 0 no):</label>
+        <input type="number" name="garantia"><br><br>
+
+        <input type="submit" value="Guardar ordenador">
+    </form>
+</body>
+</html>

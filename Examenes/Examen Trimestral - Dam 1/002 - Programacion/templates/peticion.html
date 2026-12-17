@@ -1,0 +1,294 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asistente IA | NEXUS TECH</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <a href="/" class="logo">NEXUS<span>TECH</span></a>
+
+        <nav>
+            <a href="/">Inicio</a>
+            <a href="/formulario">Añadir ordenador</a>
+            <a href="/consulta" class="activo">Asistente IA</a>
+        </nav>
+    </header>
+
+
+    <main class="ia-page">
+
+        <!-- PRESENTACION -->
+        <section class="ia-hero">
+
+            <span class="etiqueta">NEXUS INTELLIGENCE</span>
+
+            <div class="ia-icono">✦</div>
+
+            <h1>Tu próximo ordenador empieza con una pregunta.</h1>
+
+            <p>
+                Nuestro asistente inteligente te ayuda a encontrar
+                el equipo ideal. Escribe lo que necesitas y deja que
+                la inteligencia artificial busque por ti.
+            </p>
+
+        </section>
+
+
+        <!-- FORMULARIO IA -->
+        <section class="ia-panel">
+
+            <div class="ia-panel-heading">
+                <div class="ia-avatar">N</div>
+
+                <div>
+                    <h2>Asistente NEXUS</h2>
+                    <span>Conectado a inteligencia artificial</span>
+                </div>
+
+                <span class="estado-ia">● En línea</span>
+            </div>
+
+
+            <div class="ia-mensaje">
+                <p>
+                    ¡Hola! 👋 Soy el asistente de NEXUS TECH.
+                    Puedo ayudarte a encontrar ordenadores según
+                    tus necesidades, presupuesto y preferencias.
+                </p>
+                <p>
+                    ¿Qué tipo de ordenador estás buscando?
+                </p>
+            </div>
+
+
+            <form action="/consulta" method="POST" class="ia-form">
+
+                <label for="peticion">Escribe tu consulta</label>
+
+                <textarea
+                    id="peticion"
+                    name="peticion"
+                    rows="4"
+                    placeholder="Ej. Busco un portátil con 16 GB de RAM y procesador Intel..."
+                    required
+                ></textarea>
+
+                <button type="submit" class="boton boton-principal">
+                    ✦ Buscar con IA
+                </button>
+
+            </form>
+
+
+            <div class="sugerencias">
+
+                <p>Prueba con alguna de estas preguntas:</p>
+
+                <div class="sugerencias-grid">
+
+                    <button type="button" class="sugerencia"
+                        onclick="ponerConsulta('Busca ordenadores con 16 GB de memoria RAM')">
+                        💻 Ordenadores con 16 GB de RAM
+                    </button>
+
+                    <button type="button" class="sugerencia"
+                        onclick="ponerConsulta('Busca ordenadores gaming con tarjeta gráfica NVIDIA')">
+                        🎮 Ordenadores gaming
+                    </button>
+
+                    <button type="button" class="sugerencia"
+                        onclick="ponerConsulta('Busca ordenadores con precio de venta inferior a 1000 euros')">
+                        💰 Ordenadores económicos
+                    </button>
+
+                    <button type="button" class="sugerencia"
+                        onclick="ponerConsulta('Busca ordenadores de la marca HP')">
+                        ✨ Ordenadores HP
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- MENSAJE DE ERROR -->
+        {% if mensaje %}
+
+            <div class="mensaje-error">
+                {{ mensaje }}
+            </div>
+
+        {% endif %}
+
+
+        <!-- RESULTADOS -->
+        {% if ordenadores is defined and ordenadores is not none %}
+
+            <section class="resultados-ia">
+
+                <div class="catalogo-heading">
+                    <div>
+                        <span class="etiqueta">RESULTADOS DE TU BÚSQUEDA</span>
+                        <h2>Estos equipos podrían interesarte</h2>
+                        <p>Resultados encontrados en nuestro catálogo.</p>
+                    </div>
+                </div>
+
+
+                {% if ordenadores %}
+
+                    <div class="productos-grid">
+
+                        {% for ordenador in ordenadores %}
+
+                            <article class="producto-card">
+
+                                <div class="producto-imagen">
+
+                                    {% if ordenador.imagen %}
+                                        <img
+                                            src="{{ ordenador.imagen }}"
+                                            alt="{{ ordenador.nombre }}"
+                                            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                                        >
+                                        <div class="imagen-placeholder" style="display:none;">
+                                            <span>💻</span>
+                                        </div>
+                                    {% else %}
+                                        <div class="imagen-placeholder">
+                                            <span>💻</span>
+                                        </div>
+                                    {% endif %}
+
+                                </div>
+
+
+                                <div class="producto-contenido">
+
+                                    <span class="producto-categoria">
+                                        {{ ordenador.categoria or ordenador.tipo or "Ordenador" }}
+                                    </span>
+
+                                    <h3>
+                                        {{ ordenador.marca or "" }}
+                                        {{ ordenador.nombre }}
+                                    </h3>
+
+                                    <p class="producto-modelo">
+                                        {{ ordenador.modelo or "" }}
+                                    </p>
+
+                                    <p class="producto-descripcion">
+                                        {{ ordenador.descripcion or "Consulta las características de este equipo." }}
+                                    </p>
+
+
+                                    <div class="producto-especificaciones">
+
+                                        {% if ordenador.procesador %}
+                                            <span>⚙ {{ ordenador.procesador }}</span>
+                                        {% endif %}
+
+                                        {% if ordenador.memoria_ram %}
+                                            <span>▣ {{ ordenador.memoria_ram }} GB RAM</span>
+                                        {% endif %}
+
+                                        {% if ordenador.almacenamiento %}
+                                            <span>▤ {{ ordenador.almacenamiento }}</span>
+                                        {% endif %}
+
+                                        {% if ordenador.tarjeta_grafica %}
+                                            <span>◈ {{ ordenador.tarjeta_grafica }}</span>
+                                        {% endif %}
+
+                                    </div>
+
+
+                                    <div class="producto-pie">
+
+                                        <div>
+                                            <span class="precio-label">Precio</span>
+
+                                            <strong class="producto-precio">
+                                                {% if ordenador.precio_venta is not none %}
+                                                    {{ "%.2f"|format(ordenador.precio_venta|float) }} €
+                                                {% else %}
+                                                    Consultar
+                                                {% endif %}
+                                            </strong>
+                                        </div>
+
+                                        {% if ordenador.disponible == 1 and ordenador.stock|int > 0 %}
+                                            <span class="estado disponible">Disponible</span>
+                                        {% else %}
+                                            <span class="estado agotado">No disponible</span>
+                                        {% endif %}
+
+                                    </div>
+
+                                    {% if ordenador.url_fabricante %}
+                                        <a
+                                            href="{{ ordenador.url_fabricante }}"
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            class="enlace-fabricante"
+                                        >
+                                            Ver fabricante ↗
+                                        </a>
+                                    {% endif %}
+
+                                </div>
+
+                            </article>
+
+                        {% endfor %}
+
+                    </div>
+
+                {% else %}
+
+                    <div class="sin-resultados">
+                        <span>🔎</span>
+                        <h3>No encontramos ordenadores</h3>
+                        <p>Prueba a realizar otra consulta con diferentes características.</p>
+                    </div>
+
+                {% endif %}
+
+            </section>
+
+        {% endif %}
+
+    </main>
+
+
+    <footer>
+        <p>© 2026 NEXUS TECH · Tecnología para todos.</p>
+    </footer>
+
+
+    <script>
+
+        function ponerConsulta(texto) {
+
+            document.getElementById("peticion").value = texto;
+
+            document.getElementById("peticion").focus();
+
+        }
+
+    </script>
+
+</body>
+</html>
+

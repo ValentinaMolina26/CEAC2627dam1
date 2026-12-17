@@ -1,0 +1,358 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXUS TECH | Tienda informática</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <a href="/" class="logo">NEXUS<span>TECH</span></a>
+
+        <nav>
+            <a href="/" class="activo">Inicio</a>
+            <a href="/formulario">Añadir ordenador</a>
+            <a href="/consulta">Asistente IA</a>
+        </nav>
+    </header>
+
+
+    <main>
+
+        <!-- PORTADA -->
+        <section class="hero">
+
+            <div class="hero-content">
+                <span class="etiqueta">TECNOLOGÍA A OTRO NIVEL</span>
+
+                <h1>Encuentra el ordenador perfecto para ti.</h1>
+
+                <p>
+                    Descubre equipos diseñados para trabajar, crear,
+                    estudiar y jugar. Toda la tecnología que necesitas
+                    en un solo lugar.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="#catalogo" class="boton boton-principal">
+                        Explorar catálogo
+                    </a>
+
+                    <a href="/consulta" class="boton boton-secundario">
+                        Consultar con IA
+                    </a>
+                </div>
+            </div>
+
+            <div class="hero-decoration">
+                <div class="decoration-circle"></div>
+                <div class="hero-card">
+                    <span>✦</span>
+                    <h3>Tu tecnología.</h3>
+                    <p>Tu siguiente nivel.</p>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- CATALOGO -->
+        <section class="catalogo" id="catalogo">
+
+            <div class="catalogo-heading">
+                <div>
+                    <span class="etiqueta">NUESTROS PRODUCTOS</span>
+                    <h2>Explora nuestro catálogo</h2>
+                    <p>Encuentra el equipo que mejor se adapta a ti.</p>
+                </div>
+
+                <a href="/formulario" class="boton boton-principal">
+                    + Añadir ordenador
+                </a>
+            </div>
+
+
+            <!-- BUSCADOR Y FILTROS -->
+            <div class="filtros">
+
+                <input
+                    type="text"
+                    id="buscador"
+                    placeholder="Buscar por nombre, marca, modelo o procesador..."
+                >
+
+                <select id="filtroCategoria">
+                    <option value="">Todas las categorías</option>
+
+                    {% for ordenador in ordenadores %}
+                        {% if ordenador.categoria %}
+                            <option value="{{ ordenador.categoria }}">
+                                {{ ordenador.categoria }}
+                            </option>
+                        {% endif %}
+                    {% endfor %}
+
+                </select>
+
+                <select id="ordenPrecio">
+                    <option value="">Ordenar por precio</option>
+                    <option value="menor">Precio: menor a mayor</option>
+                    <option value="mayor">Precio: mayor a menor</option>
+                </select>
+
+            </div>
+
+
+            <div class="resultados-info">
+                <p>
+                    Productos encontrados:
+                    <strong id="contador">{{ ordenadores|length }}</strong>
+                </p>
+            </div>
+
+
+            <!-- PRODUCTOS -->
+            <div class="productos-grid" id="productos">
+
+                {% for ordenador in ordenadores %}
+
+                <article class="producto-card"
+                    data-categoria="{{ ordenador.categoria or '' }}"
+                    data-precio="{{ ordenador.precio_venta or 0 }}">
+
+                    <div class="producto-imagen">
+
+                        {% if ordenador.imagen %}
+                            <img
+                                src="{{ ordenador.imagen }}"
+                                alt="{{ ordenador.nombre }}"
+                                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                            >
+                            <div class="imagen-placeholder" style="display:none;">
+                                <span>💻</span>
+                            </div>
+                        {% else %}
+                            <div class="imagen-placeholder">
+                                <span>💻</span>
+                            </div>
+                        {% endif %}
+
+                        {% if ordenador.reacondicionado == 1 %}
+                            <span class="producto-etiqueta">Reacondicionado</span>
+                        {% endif %}
+
+                    </div>
+
+
+                    <div class="producto-contenido">
+
+                        <span class="producto-categoria">
+                            {{ ordenador.categoria or ordenador.tipo or "Ordenador" }}
+                        </span>
+
+                        <h3>
+                            {{ ordenador.marca or "" }}
+                            {{ ordenador.nombre }}
+                        </h3>
+
+                        <p class="producto-modelo">
+                            {{ ordenador.modelo or "" }}
+                        </p>
+
+                        <p class="producto-descripcion">
+                            {{ ordenador.descripcion or "Consulta las características de este equipo." }}
+                        </p>
+
+
+                        <div class="producto-especificaciones">
+
+                            {% if ordenador.procesador %}
+                                <span>⚙ {{ ordenador.procesador }}</span>
+                            {% endif %}
+
+                            {% if ordenador.memoria_ram %}
+                                <span>▣ {{ ordenador.memoria_ram }} GB RAM</span>
+                            {% endif %}
+
+                            {% if ordenador.almacenamiento %}
+                                <span>▤ {{ ordenador.almacenamiento }}</span>
+                            {% endif %}
+
+                            {% if ordenador.tarjeta_grafica %}
+                                <span>◈ {{ ordenador.tarjeta_grafica }}</span>
+                            {% endif %}
+
+                        </div>
+
+
+                        <div class="producto-pie">
+
+                            <div>
+                                <span class="precio-label">Precio</span>
+
+                                <strong class="producto-precio">
+                                    {% if ordenador.precio_venta is not none %}
+                                        {{ "%.2f"|format(ordenador.precio_venta|float) }} €
+                                    {% else %}
+                                        Consultar
+                                    {% endif %}
+                                </strong>
+                            </div>
+
+                            {% if ordenador.disponible == 1 and ordenador.stock|int > 0 %}
+                                <span class="estado disponible">Disponible</span>
+                            {% else %}
+                                <span class="estado agotado">No disponible</span>
+                            {% endif %}
+
+                        </div>
+
+
+                        {% if ordenador.url_fabricante %}
+                            <a
+                                href="{{ ordenador.url_fabricante }}"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="enlace-fabricante"
+                            >
+                                Ver fabricante ↗
+                            </a>
+                        {% endif %}
+
+                    </div>
+
+                </article>
+
+                {% endfor %}
+
+            </div>
+
+
+            <div id="sinResultados" class="sin-resultados" style="display:none;">
+                <span>🔎</span>
+                <h3>No encontramos resultados</h3>
+                <p>Prueba con otra búsqueda o cambia los filtros.</p>
+            </div>
+
+            {% if not ordenadores %}
+                <div class="sin-resultados">
+                    <span>💻</span>
+                    <h3>Tu catálogo está vacío</h3>
+                    <p>Añade tu primer ordenador para empezar.</p>
+                    <a href="/formulario" class="boton boton-principal">
+                        Añadir primer ordenador
+                    </a>
+                </div>
+            {% endif %}
+
+        </section>
+
+    </main>
+
+
+    <footer>
+        <p>© 2026 NEXUS TECH · Tecnología para todos.</p>
+    </footer>
+
+
+    <!-- BUSCADOR Y FILTROS CON JAVASCRIPT -->
+    <script>
+
+        const buscador = document.getElementById("buscador");
+        const filtroCategoria = document.getElementById("filtroCategoria");
+        const ordenPrecio = document.getElementById("ordenPrecio");
+
+        const productos = document.getElementById("productos");
+        const contador = document.getElementById("contador");
+        const sinResultados = document.getElementById("sinResultados");
+
+        function filtrarProductos() {
+
+            const texto = buscador.value.toLowerCase();
+            const categoria = filtroCategoria.value.toLowerCase();
+
+            const tarjetas = Array.from(
+                productos.querySelectorAll(".producto-card")
+            );
+
+            let visibles = 0;
+
+            tarjetas.forEach(function(tarjeta) {
+
+                const contenido = tarjeta.textContent.toLowerCase();
+                const categoriaProducto =
+                    tarjeta.dataset.categoria.toLowerCase();
+
+                const coincideTexto = contenido.includes(texto);
+
+                const coincideCategoria =
+                    categoria === "" || categoriaProducto === categoria;
+
+                if (coincideTexto && coincideCategoria) {
+
+                    tarjeta.style.display = "flex";
+                    visibles++;
+
+                } else {
+
+                    tarjeta.style.display = "none";
+
+                }
+
+            });
+
+            contador.textContent = visibles;
+
+            if (visibles === 0) {
+                sinResultados.style.display = "block";
+            } else {
+                sinResultados.style.display = "none";
+            }
+
+        }
+
+
+        buscador.addEventListener("input", filtrarProductos);
+
+        filtroCategoria.addEventListener("change", filtrarProductos);
+
+
+        ordenPrecio.addEventListener("change", function() {
+
+            const tarjetas = Array.from(
+                productos.querySelectorAll(".producto-card")
+            );
+
+            tarjetas.sort(function(a, b) {
+
+                const precioA = parseFloat(a.dataset.precio) || 0;
+                const precioB = parseFloat(b.dataset.precio) || 0;
+
+                if (ordenPrecio.value === "menor") {
+                    return precioA - precioB;
+                }
+
+                if (ordenPrecio.value === "mayor") {
+                    return precioB - precioA;
+                }
+
+                return 0;
+
+            });
+
+            tarjetas.forEach(function(tarjeta) {
+                productos.appendChild(tarjeta);
+            });
+
+        });
+
+    </script>
+
+</body>
+</html>
+

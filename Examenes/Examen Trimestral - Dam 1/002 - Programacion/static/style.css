@@ -1,0 +1,948 @@
+
+/* =====================================
+   1. CONFIGURACION GENERAL
+===================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --fondo: #080d1a;
+    --panel: #111a2d;
+    --panel-claro: #19243a;
+    --azul: #528bff;
+    --violeta: #9565ff;
+    --texto: #f4f6ff;
+    --gris: #9ba8bf;
+    --borde: rgba(255,255,255,0.09);
+    --verde: #35d69a;
+    --rojo: #ff6b7d;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--fondo);
+    color: var(--texto);
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button,
+input,
+textarea,
+select {
+    font-family: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+::selection {
+    background: var(--violeta);
+    color: white;
+}
+
+
+/* =====================================
+   2. BARRA DE NAVEGACION
+===================================== */
+
+.navbar {
+    width: 100%;
+    min-height: 76px;
+    padding: 18px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(8,13,26,0.95);
+    border-bottom: 1px solid var(--borde);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(15px);
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.logo span {
+    color: var(--azul);
+}
+
+.navbar nav {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+}
+
+.navbar nav a {
+    color: var(--gris);
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.navbar nav a:hover,
+.navbar nav a.activo {
+    color: var(--azul);
+}
+
+
+/* =====================================
+   3. BOTONES Y ETIQUETAS
+===================================== */
+
+.boton {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 13px 22px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 700;
+    border: 1px solid transparent;
+    transition: 0.3s;
+}
+
+.boton-principal {
+    color: white;
+    background: linear-gradient(110deg, var(--azul), var(--violeta));
+}
+
+.boton-principal:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(82,139,255,0.25);
+}
+
+.boton-secundario {
+    color: white;
+    border-color: var(--borde);
+    background: rgba(255,255,255,0.04);
+}
+
+.boton-secundario:hover {
+    background: rgba(255,255,255,0.1);
+}
+
+.etiqueta {
+    color: var(--azul);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+
+/* =====================================
+   4. PORTADA PRINCIPAL
+===================================== */
+
+.hero {
+    min-height: 490px;
+    padding: 90px 10%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 85% 40%, rgba(120,80,255,0.2), transparent 30%),
+        radial-gradient(circle at 10% 80%, rgba(50,120,255,0.12), transparent 30%);
+}
+
+.hero-content {
+    max-width: 610px;
+    position: relative;
+    z-index: 2;
+}
+
+.hero h1 {
+    font-size: clamp(36px, 5vw, 58px);
+    line-height: 1.12;
+    letter-spacing: -2px;
+    margin: 20px 0;
+}
+
+.hero-content p {
+    color: var(--gris);
+    max-width: 520px;
+    font-size: 15px;
+    margin-bottom: 28px;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.hero-decoration {
+    width: 300px;
+    height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.decoration-circle {
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--azul), var(--violeta));
+    opacity: 0.2;
+    filter: blur(30px);
+    position: absolute;
+}
+
+.hero-card {
+    position: relative;
+    width: 230px;
+    padding: 35px 25px;
+    border-radius: 20px;
+    text-align: center;
+    background: rgba(25,36,58,0.8);
+    border: 1px solid rgba(255,255,255,0.15);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    transform: rotate(5deg);
+}
+
+.hero-card span {
+    font-size: 45px;
+    color: var(--azul);
+}
+
+.hero-card h3 {
+    margin: 12px 0 5px;
+}
+
+.hero-card p {
+    color: var(--gris);
+    font-size: 13px;
+}
+
+
+/* =====================================
+   5. CATALOGO
+===================================== */
+
+.catalogo {
+    padding: 75px 8%;
+}
+
+.catalogo-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    margin-bottom: 30px;
+}
+
+.catalogo-heading h2 {
+    font-size: 30px;
+    margin: 8px 0;
+    letter-spacing: -1px;
+}
+
+.catalogo-heading p {
+    color: var(--gris);
+    font-size: 14px;
+}
+
+
+/* =====================================
+   6. BUSCADOR Y FILTROS
+===================================== */
+
+.filtros {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 22px;
+}
+
+.filtros input,
+.filtros select {
+    width: 100%;
+    padding: 14px 16px;
+    color: var(--texto);
+    background: var(--panel);
+    border: 1px solid var(--borde);
+    border-radius: 9px;
+    outline: none;
+    font-size: 12px;
+}
+
+.filtros input:focus,
+.filtros select:focus {
+    border-color: var(--azul);
+}
+
+.filtros select option,
+.campo select option {
+    background: var(--panel);
+    color: white;
+}
+
+.resultados-info {
+    color: var(--gris);
+    font-size: 12px;
+    margin: 20px 0;
+}
+
+.resultados-info strong {
+    color: var(--azul);
+}
+
+
+/* =====================================
+   7. TARJETAS DE PRODUCTOS
+===================================== */
+
+.productos-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.producto-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+    background: var(--panel);
+    border: 1px solid var(--borde);
+    border-radius: 15px;
+    transition: 0.3s;
+}
+
+.producto-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(82,139,255,0.5);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+}
+
+.producto-imagen {
+    height: 190px;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #17243d, #202c49);
+}
+
+.producto-imagen img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 15px;
+}
+
+.imagen-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.imagen-placeholder span {
+    font-size: 65px;
+    opacity: 0.6;
+}
+
+.producto-etiqueta {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    padding: 6px 10px;
+    border-radius: 6px;
+    background: var(--violeta);
+    color: white;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.producto-contenido {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.producto-categoria {
+    color: var(--azul);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 800;
+}
+
+.producto-contenido h3 {
+    font-size: 17px;
+    margin: 8px 0 3px;
+    line-height: 1.4;
+}
+
+.producto-modelo {
+    color: var(--gris);
+    font-size: 11px;
+    margin-bottom: 10px;
+}
+
+.producto-descripcion {
+    color: var(--gris);
+    font-size: 12px;
+    line-height: 1.6;
+    margin-bottom: 18px;
+}
+
+.producto-especificaciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.producto-especificaciones span {
+    background: rgba(255,255,255,0.05);
+    color: #c1cce0;
+    padding: 6px 9px;
+    border-radius: 6px;
+    font-size: 10px;
+}
+
+.producto-pie {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-top: 15px;
+    margin-top: auto;
+    border-top: 1px solid var(--borde);
+}
+
+.precio-label {
+    display: block;
+    color: var(--gris);
+    font-size: 10px;
+}
+
+.producto-precio {
+    color: white;
+    font-size: 21px;
+}
+
+.estado {
+    padding: 6px 9px;
+    border-radius: 6px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.disponible {
+    color: var(--verde);
+    background: rgba(53,214,154,0.1);
+}
+
+.agotado {
+    color: var(--rojo);
+    background: rgba(255,107,125,0.1);
+}
+
+.enlace-fabricante {
+    color: var(--azul);
+    font-size: 11px;
+    font-weight: 700;
+    margin-top: 15px;
+}
+
+.enlace-fabricante:hover {
+    color: var(--violeta);
+}
+
+
+/* =====================================
+   8. SIN RESULTADOS
+===================================== */
+
+.sin-resultados {
+    padding: 55px 20px;
+    text-align: center;
+    background: var(--panel);
+    border: 1px solid var(--borde);
+    border-radius: 15px;
+    margin-top: 25px;
+}
+
+.sin-resultados span {
+    font-size: 40px;
+}
+
+.sin-resultados h3 {
+    margin: 12px 0 5px;
+}
+
+.sin-resultados p {
+    color: var(--gris);
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+
+/* =====================================
+   9. FORMULARIO
+===================================== */
+
+.form-page {
+    max-width: 1050px;
+    margin: auto;
+    padding: 65px 25px;
+}
+
+.page-heading {
+    margin-bottom: 35px;
+}
+
+.page-heading h1 {
+    font-size: 38px;
+    margin: 10px 0;
+    letter-spacing: -1px;
+}
+
+.page-heading p {
+    color: var(--gris);
+    font-size: 14px;
+}
+
+.formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.form-section {
+    padding: 30px;
+    background: var(--panel);
+    border: 1px solid var(--borde);
+    border-radius: 14px;
+}
+
+.section-title {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding-bottom: 22px;
+    margin-bottom: 25px;
+    border-bottom: 1px solid var(--borde);
+}
+
+.section-title > span {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--azul);
+    background: rgba(82,139,255,0.12);
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.section-title h2 {
+    font-size: 17px;
+}
+
+.section-title p {
+    color: var(--gris);
+    font-size: 11px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.campo label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #dce4f4;
+}
+
+.campo input,
+.campo select,
+.campo textarea {
+    width: 100%;
+    padding: 13px 14px;
+    color: var(--texto);
+    background: #0c1425;
+    border: 1px solid var(--borde);
+    border-radius: 8px;
+    outline: none;
+    font-size: 12px;
+    transition: 0.2s;
+}
+
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus {
+    border-color: var(--azul);
+    box-shadow: 0 0 0 3px rgba(82,139,255,0.08);
+}
+
+.campo input::placeholder,
+.campo textarea::placeholder {
+    color: #64728b;
+}
+
+.campo textarea {
+    resize: vertical;
+}
+
+.campo-completo {
+    grid-column: 1 / -1;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    padding-top: 5px;
+}
+
+
+/* =====================================
+   10. ASISTENTE DE INTELIGENCIA ARTIFICIAL
+===================================== */
+
+.ia-page {
+    max-width: 1000px;
+    margin: auto;
+    padding: 65px 25px;
+}
+
+.ia-hero {
+    text-align: center;
+    max-width: 680px;
+    margin: 0 auto 40px;
+}
+
+.ia-icono {
+    width: 65px;
+    height: 65px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 20px auto;
+    border-radius: 18px;
+    background: linear-gradient(135deg, var(--azul), var(--violeta));
+    font-size: 35px;
+    box-shadow: 0 10px 35px rgba(100,100,255,0.2);
+}
+
+.ia-hero h1 {
+    font-size: 39px;
+    line-height: 1.2;
+    letter-spacing: -1px;
+    margin-bottom: 15px;
+}
+
+.ia-hero p {
+    color: var(--gris);
+    font-size: 14px;
+}
+
+.ia-panel {
+    max-width: 750px;
+    margin: auto;
+    padding: 28px;
+    background: var(--panel);
+    border: 1px solid var(--borde);
+    border-radius: 16px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+}
+
+.ia-panel-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--borde);
+}
+
+.ia-avatar {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--azul), var(--violeta));
+    font-weight: 800;
+}
+
+.ia-panel-heading h2 {
+    font-size: 14px;
+}
+
+.ia-panel-heading div:nth-child(2) span {
+    color: var(--gris);
+    font-size: 10px;
+}
+
+.estado-ia {
+    margin-left: auto;
+    color: var(--verde);
+    font-size: 11px;
+}
+
+.ia-mensaje {
+    padding: 22px 0;
+}
+
+.ia-mensaje p {
+    color: #c6d0e2;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.ia-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.ia-form label {
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.ia-form textarea {
+    width: 100%;
+    padding: 15px;
+    background: #0c1425;
+    color: white;
+    border: 1px solid var(--borde);
+    border-radius: 9px;
+    resize: vertical;
+    outline: none;
+    font-size: 13px;
+}
+
+.ia-form textarea:focus {
+    border-color: var(--azul);
+}
+
+.ia-form textarea::placeholder {
+    color: #64728b;
+}
+
+.ia-form button {
+    align-self: flex-end;
+}
+
+.sugerencias {
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid var(--borde);
+}
+
+.sugerencias > p {
+    color: var(--gris);
+    font-size: 11px;
+    margin-bottom: 13px;
+}
+
+.sugerencias-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.sugerencia {
+    padding: 10px 12px;
+    color: #d4dced;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--borde);
+    border-radius: 8px;
+    font-size: 10px;
+    transition: 0.2s;
+}
+
+.sugerencia:hover {
+    border-color: var(--azul);
+    color: white;
+    background: rgba(82,139,255,0.1);
+}
+
+.mensaje-error {
+    max-width: 750px;
+    margin: 20px auto;
+    padding: 15px;
+    border: 1px solid rgba(255,107,125,0.3);
+    border-radius: 9px;
+    background: rgba(255,107,125,0.08);
+    color: var(--rojo);
+    font-size: 13px;
+}
+
+.resultados-ia {
+    margin-top: 55px;
+}
+
+
+/* =====================================
+   11. PIE DE PAGINA
+===================================== */
+
+footer {
+    padding: 25px;
+    text-align: center;
+    color: var(--gris);
+    border-top: 1px solid var(--borde);
+    font-size: 11px;
+}
+
+
+/* =====================================
+   12. DISEÑO RESPONSIVE
+===================================== */
+
+@media (max-width: 950px) {
+
+    .productos-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .hero {
+        padding: 75px 7%;
+    }
+
+}
+
+@media (max-width: 650px) {
+
+    .navbar {
+        padding: 16px 5%;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .navbar nav {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .navbar nav a {
+        font-size: 11px;
+    }
+
+    .hero {
+        padding: 65px 7%;
+        text-align: center;
+    }
+
+    .hero-content {
+        margin: auto;
+    }
+
+    .hero h1 {
+        font-size: 37px;
+    }
+
+    .hero-content p {
+        font-size: 13px;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    .hero-decoration {
+        display: none;
+    }
+
+    .catalogo {
+        padding: 50px 5%;
+    }
+
+    .catalogo-heading {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .catalogo-heading h2 {
+        font-size: 25px;
+    }
+
+    .filtros {
+        grid-template-columns: 1fr;
+    }
+
+    .productos-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-page,
+    .ia-page {
+        padding: 45px 5%;
+    }
+
+    .page-heading h1,
+    .ia-hero h1 {
+        font-size: 30px;
+    }
+
+    .form-section {
+        padding: 20px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .campo-completo {
+        grid-column: auto;
+    }
+
+    .form-actions {
+        flex-direction: column-reverse;
+    }
+
+    .form-actions .boton {
+        width: 100%;
+    }
+
+    .ia-panel {
+        padding: 20px;
+    }
+
+    .ia-form button {
+        width: 100%;
+    }
+
+}
+

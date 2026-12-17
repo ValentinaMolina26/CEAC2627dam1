@@ -1,0 +1,3 @@
+CREATE DATABASE ordenadores20261202;
+USE ordenadores20261202;
+

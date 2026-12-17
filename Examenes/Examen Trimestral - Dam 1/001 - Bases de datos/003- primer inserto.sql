@@ -1,0 +1,3 @@
+INSERT INTO ordenadores (nombre, tipo, referencia, marca, modelo, categoria, descripcion, anio_fabricacion, fecha_alta, procesador, numero_nucleos, frecuencia_procesador, memoria_ram, almacenamiento, tipo_almacenamiento, tarjeta_grafica, memoria_grafica, sistema_operativo, stock, wifi, disponible, reacondicionado, imagen, url_fabricante, precio_compra, precio_venta, garantia)
+VALUES
+('ASUS ROG Strix', 'Portatil', 'ASUS-ROG-001', 'ASUS', 'G614', 'Gaming', 'Ordenador de alto rendimiento', '2026', '2026-11-15', 'Intel Core i7','16','2.60', '32', '1024', 'SSD', 'NVIDIA RTX 5060', '8', 'Windows 11', '12', '1', '1', '0', 'asus_rong.jpg', 'https://www.asus.com', '850.00', '1199.99', '36');
