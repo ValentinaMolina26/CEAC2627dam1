@@ -1,0 +1,3 @@
+INSERT INTO inmuebles (titulo, tipo, referencia_catastral, categoria, descripcion, anio_construccion, fecha_publicacion, direccion, municipio, codigo_postal, certificacion_energetica, superficie_construida, superficie_util, numero_habitaciones, numero_banios, planta, gastos_comunidad, ascensor, disponible, amueblado, imagen, url_anuncio, precio_original, precio_venta, garaje)
+VALUES
+('Piso luminoso', 'Apartamento', '1234567YJ2713S0001AB', 'Residencial', 'Vivienda reformada con terraza', '2005', '2026-11-15', 'Calle Mayor, 25', 'Valencia', '46001', 'B', '120', '105', '3', '2', '4', '65.50', '1', '1', '0', 'apartamento.jpg', 'https://', '245000.00', '229000.00', '1');

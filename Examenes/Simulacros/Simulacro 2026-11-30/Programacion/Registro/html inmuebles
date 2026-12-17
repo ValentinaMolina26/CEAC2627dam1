@@ -1,0 +1,36 @@
+<!doctype html>
+ <html>
+<head>
+    <title>Inmuebles</title>
+</head>
+<body>
+    <h1>Listado de Inmuebles</h1>
+    {% for inmueble in inmuebles %}
+    <h2>{{ inmueble.titulo }}</h2>
+    <p>{{ inmueble.tipo }}</p>
+    <p>{{ inmueble.referencia_catastral }}</p>
+    <p>{{ inmueble.categoria }}</p>
+    <p>{{ inmueble.descripcion }}</p>
+    <p>{{ inmueble.anio_construccion }}</p>
+    <p>{{ inmueble.fecha_publicacion }}</p>
+    <p>{{ inmueble.direccion }}</p>
+    <p>{{ inmueble.municipio }}</p>
+    <p>{{ inmueble.codigo_postal }}</p>
+    <p>{{ inmueble.certificacion_energetica }}</p>
+    <p>{{ inmueble.superficie_construida }}</p>
+    <p>{{ inmueble.superficie_util }}</p>
+    <p>{{ inmueble.numero_habitaciones }}</p>
+    <p>{{ inmueble.numero_banios }}</p>
+    <p>{{ inmueble.planta }}</p>
+    <p>{{ inmueble.gastos_comunidad }}</p>
+    <p>{{ inmueble.ascensor }}</p>
+    <p>{{ inmueble.disponible }}</p>
+    <p>{{ inmueble.amueblado }}</p>
+    <p>{{ inmueble.imagen }}</p>
+    <p>{{ inmueble.url_anuncio }}</p>
+    <p>{{ inmueble.precio_original }}</p>
+    <p>{{ inmueble.precio_venta }}</p>
+    <p>{{ inmueble.garaje }}</p>
+    {% endfor %}
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inmobiliaria - Inicio</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header>
+        <h1>Inmobiliaria</h1>
+        <nav>
+            <a href="/">Inicio</a>
+            <a href="/formulario">Nuevo inmueble</a>
+            <a href="/consulta">Consultar con IA</a>
+        </nav>
+    </header>
+    <main>
+        <section>
+            <h2>Inmuebles disponibles</h2>
+
+            {% for inmueble in inmuebles %}
+
+                <article class="tarjeta">
+
+                    <h3>{{ inmueble.titulo }}</h3>
+
+                    <p><strong>Tipo:</strong> {{ inmueble.tipo }}</p>
+                    <p><strong>Referencia catastral:</strong> {{ inmueble.referencia_catastral }}</p>
+                    <p><strong>Categoría:</strong> {{ inmueble.categoria }}</p>
+                    <p><strong>Descripción:</strong> {{ inmueble.descripcion }}</p>
+                    <p><strong>Año de construcción:</strong> {{ inmueble.anio_construccion }}</p>
+                    <p><strong>Fecha de publicación:</strong> {{ inmueble.fecha_publicacion }}</p>
+                    <p><strong>Dirección:</strong> {{ inmueble.direccion }}</p>
+                    <p><strong>Municipio:</strong> {{ inmueble.municipio }}</p>
+                    <p><strong>Código postal:</strong> {{ inmueble.codigo_postal }}</p>
+                    <p><strong>Certificación energética:</strong> {{ inmueble.certificacion_energetica }}</p>
+                    <p><strong>Superficie construida:</strong> {{ inmueble.superficie_construida }}</p>
+                    <p><strong>Superficie útil:</strong> {{ inmueble.superficie_util }}</p>
+                    <p><strong>Habitaciones:</strong> {{ inmueble.numero_habitaciones }}</p>
+                    <p><strong>Baños:</strong> {{ inmueble.numero_banios }}</p>
+                    <p><strong>Planta:</strong> {{ inmueble.planta }}</p>
+                    <p><strong>Gastos de comunidad:</strong> {{ inmueble.gastos_comunidad }}</p>
+                    <p><strong>Ascensor:</strong> {{ inmueble.ascensor }}</p>
+                    <p><strong>Disponible:</strong> {{ inmueble.disponible }}</p>
+                    <p><strong>Amueblado:</strong> {{ inmueble.amueblado }}</p>
+                    <p><strong>Imagen:</strong> {{ inmueble.imagen }}</p>
+                    <p><strong>URL del anuncio:</strong> {{ inmueble.url_anuncio }}</p>
+                    <p><strong>Precio original:</strong> {{ inmueble.precio_original }} €</p>
+                    <p><strong>Precio de venta:</strong> {{ inmueble.precio_venta }} €</p>
+                    <p><strong>Garaje:</strong> {{ inmueble.garaje }}</p>
+
+                </article>
+
+            {% endfor %}
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Inmobiliaria - 2026</p>
+    </footer>
+
+</body>
+</html>

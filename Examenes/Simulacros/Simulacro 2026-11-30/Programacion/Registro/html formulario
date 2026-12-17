@@ -1,0 +1,87 @@
+<!doctype html>
+<html>
+<head>
+    <title>Nuevo inmueble</title>
+</head>
+<body>
+    <h1>Introducir nuevo inmueble</h1>
+    <form action="/formulario" method="POST">
+        <label>Título:</label>
+        <input type="text" name="titulo"><br><br>
+
+        <label>Tipo:</label>
+        <input type="text" name="tipo"><br><br>
+
+        <label>Referencia catastral:</label>
+        <input type="text" name="referencia_catastral"><br><br>
+
+        <label>Categoría:</label>
+        <input type="text" name="categoria"><br><br>
+
+        <label>Descripción:</label>
+        <input type="text" name="descripcion"><br><br>
+
+        <label>Año de construcción:</label>
+        <input type="number" name="anio_construccion"><br><br>
+
+        <label>Fecha de publicación:</label>
+        <input type="date" name="fecha_publicacion"><br><br>
+
+        <label>Dirección:</label>
+        <input type="text" name="direccion"><br><br>
+
+        <label>Municipio:</label>
+        <input type="text" name="municipio"><br><br>
+
+        <label>Código postal:</label>
+        <input type="text" name="codigo_postal"><br><br>
+
+        <label>Certificación energética:</label>
+        <input type="text" name="certificacion_energetica"><br><br>
+
+        <label>Superficie construida:</label>
+        <input type="number" name="superficie_construida"><br><br>
+
+        <label>Superficie útil:</label>
+        <input type="number" name="superficie_util"><br><br>
+
+        <label>Número de habitaciones:</label>
+        <input type="number" name="numero_habitaciones"><br><br>
+
+        <label>Número de baños:</label>
+        <input type="number" name="numero_banios"><br><br>
+
+        <label>Planta:</label>
+        <input type="number" name="planta"><br><br>
+
+        <label>Gastos de comunidad:</label>
+        <input type="number" step="0.01" name="gastos_comunidad"><br><br>
+
+        <label>Ascensor (1 sí / 0 no):</label>
+        <input type="number" name="ascensor"><br><br>
+
+        <label>Disponible (1 sí / 0 no):</label>
+        <input type="number" name="disponible"><br><br>
+
+        <label>Amueblado (1 sí / 0 no):</label>
+        <input type="number" name="amueblado"><br><br>
+
+        <label>Imagen:</label>
+        <input type="text" name="imagen"><br><br>
+
+        <label>URL del anuncio:</label>
+        <input type="text" name="url_anuncio"><br><br>
+
+        <label>Precio original:</label>
+        <input type="number" step="0.01" name="precio_original"><br><br>
+
+        <label>Precio de venta:</label>
+        <input type="number" step="0.01" name="precio_venta"><br><br>
+
+        <label>Garaje (1 sí / 0 no):</label>
+        <input type="number" name="garaje"><br><br>
+
+        <input type="submit" value="Guardar inmueble">
+    </form>
+</body>
+</html>
